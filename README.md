@@ -62,4 +62,8 @@ Ne jamais placer de clé secrète dans cette configuration : tout JavaScript cô
 
 Le dépôt contient `.nojekyll` et le domaine personnalisé `kydosbelote.com` dans `CNAME`. Pour utiliser un autre domaine, modifier `CNAME`, les URL de `data/content.json`, `robots.txt`, `sitemap.xml` et les balises canoniques des pages HTML.
 
+La mesure d'audience (Mantis Analytics, réglée dans `js/config.js` → `analytics`) n'est chargée qu'après l'accord du visiteur (`js/ui/consent.js`). Ne pas remettre son script dans une page HTML.
+
+Un changement important des CGU ou de la politique : publier d'abord ce site, puis changer `LEGAL_VERSION` dans le dépôt du jeu (voir son `docs/textes-legaux.md`).
+
 Avant publication juridique, compléter dans `data/content.json` les informations réelles encore inconnues (`site.company`) : forme juridique, immatriculation, TVA, adresse, directeur de publication, hébergeur du serveur de jeu et médiateur de la consommation. Les textes fournis doivent être relus selon le fonctionnement réel du jeu et de ses services tiers.

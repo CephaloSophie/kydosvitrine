@@ -201,7 +201,7 @@ function hero(t, S) {
     h('nav', { class: 'hand', 'aria-label': H.handLabel },
       h('p', { class: 'hand__title' }, H.handLabel),
       h('ol', { class: 'hand__fan' }, handCards)),
-    h('div', { class: 'ticker', role: 'marquee', 'aria-label': 'Live' },
+    h('div', { class: 'ticker', role: 'marquee', 'aria-label': H.tickerLabel },
       h('ul', { class: 'ticker__track' }, tickerItems(false), tickerItems(true)))
   );
 }
@@ -272,10 +272,7 @@ function jeu(t, S, n, total) {
           device(S.media.jeuDevice, c.deviceAlt, 'device--tilt'),
           h('div', { class: 'jeu__console' },
             createConsole(c.consoleTitle, c.console),
-            h('p', { class: 'jeu__console-cap' }, c.consoleCaption)),
-          h('figure', { class: 'jeu__proof' },
-            img(S.media.jeuConsole.src, c.consoleAlt, { width: S.media.jeuConsole.width, height: S.media.jeuConsole.height })),
-        ),
+            h('p', { class: 'jeu__console-cap' }, c.consoleCaption))),
         h('ul', { class: 'features' }, c.features.map((f, i) => h('li', { class: 'feature', style: { '--d': `${i * 70}ms` }, 'data-reveal': '' },
           h('span', { class: 'feature__icon' }, icon(f.icon)),
           h('h3', null, f.title),
@@ -438,7 +435,6 @@ function vitrine(t, S, n, total, keep) {
   return chapter('vitrine', null,
     h('div', { class: 'wrap' },
       head(t, 'vitrine', n, total),
-      h('ul', { class: 'specs' }, c.specs.map((sp, i) => h('li', { class: 'spec', style: { '--d': `${i * 60}ms` }, 'data-reveal': '' }, h('b', null, sp.value), h('span', null, sp.label)))),
       keep(createGallery(c, S.gallery, t.ui))));
 }
 
@@ -457,13 +453,7 @@ function maison(t) {
           h('p', { class: 'studio__motto' }, st.motto),
           h('p', { class: 'studio__text' }, st.text),
           h('a', { class: 'studio__link', href: st.url, target: '_blank', rel: 'noopener noreferrer' }, st.domain, h('span', { class: 'sr-only' }, ` ${t.ui.external}`), icon('arrowR')))),
-        h('span', { class: 'studios__amp', 'aria-hidden': 'true' }, '♥')),
-      h('div', { class: 'stack', 'data-reveal': '' },
-        h('p', { class: 'stack__title' }, c.stackTitle),
-        h('ol', { class: 'stack__list' }, c.stack.map((it, i) => h('li', { style: { '--d': `${i * 60}ms` } },
-          h('span', { class: 'stack__n' }, pad(i + 1)),
-          h('b', null, it.title),
-          h('span', null, it.text)))))));
+        h('span', { class: 'studios__amp', 'aria-hidden': 'true' }, '♥'))));
 }
 
 /* ======================================================================
@@ -482,7 +472,7 @@ function capot(t, S) {
     ];
     return h('li', null, st.url
       ? h('a', { class: 'store', href: st.url, target: '_blank', rel: 'noopener noreferrer' }, inner)
-      : h('span', { class: 'store store--soon' }, inner, h('em', { class: 'store__soon' }, t.ui.comingSoon)));
+      : h('span', { class: 'store store--soon' }, inner));
   }));
   return h('section', { class: 'chapter chapter--capot capot', id: 'capot', 'data-chapter': 'capot', 'aria-labelledby': 'capot-title' },
     h('div', { class: 'capot__rays', 'aria-hidden': 'true' }),

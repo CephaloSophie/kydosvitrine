@@ -67,8 +67,7 @@ export function say(key, force = false) {
       if (i >= text.length) clearInterval(timer);
     }, 24);
   }
-  // Sur petit écran, la bulle se fait discrète après lecture.
-  if (window.matchMedia('(max-width: 720px)').matches) {
-    hideTimer = setTimeout(() => root.classList.add('is-quiet'), 6500);
-  }
+  // La bulle s'efface après lecture pour ne pas cacher la page (plus vite sur petit écran).
+  const small = window.matchMedia('(max-width: 720px)').matches;
+  hideTimer = setTimeout(() => root.classList.add('is-quiet'), small ? 3800 : 5500);
 }
