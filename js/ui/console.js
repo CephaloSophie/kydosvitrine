@@ -7,8 +7,7 @@ export function createConsole(title, lines) {
   const root = h('figure', { class: 'console', 'aria-label': title },
     h('div', { class: 'console__bar' },
       h('span', { class: 'console__dots', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
-      h('span', { class: 'console__title' }, title),
-      h('span', { class: 'console__levels', 'aria-hidden': 'true' }, ['ERR', 'WRN', 'INF', 'DBG'].map((l) => h('i', { class: `lvl lvl--${l}` }, l)))
+      h('span', { class: 'console__title' }, title)
     ),
     body
   );

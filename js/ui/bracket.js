@@ -34,13 +34,11 @@ export function createBracket(A, teams) {
 
   const wires = s('svg', { class: 'br__wires', 'aria-hidden': 'true' });
   const board = h('div', { class: 'br__board' }, wires, ...cols);
-  const spect = h('b', null, '0');
-  const live = h('span', { class: 'live-chip' }, h('i'), A.live);
+  const live = h('span', { class: 'live-chip is-off' }, A.live);
   const root = h('div', { class: 'bracket panel', 'data-reveal': '' },
     h('div', { class: 'bracket__head' },
       h('p', { class: 'bracket__title' }, A.bracketTitle),
-      live,
-      h('span', { class: 'bracket__spect' }, icon('eye'), spect, ' ', A.spectators)),
+      live),
     h('div', { class: 'br__scroll' }, board));
 
   const links = []; // [fromEl, toEl, path]
@@ -91,7 +89,7 @@ export function createBracket(A, teams) {
     // Le vainqueur avance.
     if (round === 'qf') { const t = matchEls.sf[i >> 1]; const slot = i % 2; t.children[slot].dataset.team = String(w); setRow(t, slot, teams[w]); }
     if (round === 'sf') { const t = matchEls.f[0]; t.children[i].dataset.team = String(w); setRow(t, i, teams[w]); }
-    if (round === 'f') { champ.querySelector('.br__champ-name').textContent = teams[w]; champ.classList.add('is-on'); live.classList.add('is-off'); }
+    if (round === 'f') { champ.querySelector('.br__champ-name').textContent = teams[w]; champ.classList.add('is-on'); }
     if (!fast) await wait(260);
   }
 
@@ -100,9 +98,6 @@ export function createBracket(A, teams) {
     if (played) return;
     played = true;
     const fast = reducedMotion();
-    let n = 0;
-    const target = 10;
-    const spTimer = setInterval(() => { n = Math.min(target, n + 1); spect.textContent = String(n); if (n >= target) clearInterval(spTimer); }, fast ? 1 : 420);
     for (let i = 0; i < 4; i += 1) await resolve('qf', i, fast);
     for (let i = 0; i < 2; i += 1) await resolve('sf', i, fast);
     await resolve('f', 0, fast);

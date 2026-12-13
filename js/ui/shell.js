@@ -5,6 +5,7 @@ import { hrefFor, currentRoute } from '../router.js';
 import { game, onGame } from '../state.js';
 import { openMenu, journey } from './menu.js';
 import { mountCroupier } from './croupier.js';
+import { audienceConfigured, openAudienceChoice } from './consent.js';
 
 let header = null;
 let footer = null;
@@ -137,6 +138,7 @@ function buildFooter() {
         h('ul', null,
           h('li', null, h('a', { href: hrefFor('cgu') }, t.ui.legalLinks.cgu)),
           h('li', null, h('a', { href: hrefFor('confidentialite') }, t.ui.legalLinks.confidentialite)),
+          audienceConfigured() && h('li', null, h('button', { type: 'button', class: 'footer__btn', onclick: () => openAudienceChoice() }, t.consent.title)),
           h('li', null, h('a', { href: `mailto:${S.contactEmail}` }, t.footer.contact))
         ),
         langButton('lang--footer')

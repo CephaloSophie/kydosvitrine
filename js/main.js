@@ -10,6 +10,7 @@ import { buildShell, updateShell } from './ui/shell.js';
 import { say } from './ui/croupier.js';
 import { closeMenu } from './ui/menu.js';
 import { startBackground } from './ui/fx.js';
+import { refreshAudienceChoice, startAudience } from './ui/consent.js';
 import { renderHome } from './views/home.js';
 import { renderLegal } from './views/legal.js';
 import { renderNotFound } from './views/notfound.js';
@@ -126,6 +127,7 @@ async function start(boot) {
   if (!routerReady) {
     routerReady = true;
     initRouter(render);
+    startAudience();
     // Changement de langue : on reconstruit sans aucun nouvel appel réseau.
     document.addEventListener('kydos:lang', async () => {
       const route = currentRoute();
@@ -134,6 +136,7 @@ async function start(boot) {
       const y = window.scrollY;
       buildShell();
       await render(route, '', { initial: true });
+      refreshAudienceChoice();
       requestAnimationFrame(() => {
         const el = anchor && document.getElementById(anchor);
         if (el) window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - before);

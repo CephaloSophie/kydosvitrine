@@ -19,6 +19,15 @@
  * ========================================================================== */
 window.KYDOS_CONFIG = {
 
+  // Mesure d'audience (Mantis Analytics). Chargée par js/ui/consent.js,
+  // UNIQUEMENT si le visiteur accepte : ne remettez pas le script dans une
+  // page HTML. `key: ""` coupe la mesure et la question posée au visiteur.
+  analytics: {
+    key: "mt_rayqkxpj7muk",
+    collectUrl: "https://cephalosophieanalytic2026.kantoaplo.com/collect",
+    scriptUrl: "https://cephalosophieanalytic2026.kantoaplo.com/mantis.js"
+  },
+
   content: {
     // "json" ou "api"
     source: "json",
