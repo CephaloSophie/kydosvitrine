@@ -19,6 +19,7 @@ Tous les textes français et anglais, les informations produit, les pages légal
 Organisation principale :
 
 - `site` : marque, société, stores, chapitres, formats, écrans et médias ;
+  pour un store, `url` vide = « Bientôt », et `releaseDate` (ISO 8601) affiche le compte à rebours ;
 - `i18n.fr` : contenu français ;
 - `i18n.en` : contenu anglais.
 

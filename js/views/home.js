@@ -11,6 +11,7 @@ import { createBrain } from '../ui/brain.js';
 import { createConsole } from '../ui/console.js';
 import { createBracket } from '../ui/bracket.js';
 import { createGallery } from '../ui/gallery.js';
+import { createCountdown } from '../ui/countdown.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -23,7 +24,7 @@ export function renderHome(main) {
   const keep = (el) => { if (el && el.destroy) destroyers.push(el.destroy); return el; };
 
   const sections = [
-    hero(t, S),
+    hero(t, S, keep),
     annonces(t, num('annonces'), total),
     jeu(t, S, num('jeu'), total),
     ecurie(t, S, num('ecurie'), total, keep),
@@ -159,8 +160,19 @@ function device(media, alt, cls) {
 /* ======================================================================
  * 00 · La donne (hero)
  * ==================================================================== */
-function hero(t, S) {
+function hero(t, S, keep) {
   const H = t.hero;
+  // Store publié (url renseignée) d'abord, puis ceux à venir.
+  const stores = [...S.stores].sort((a, b) => Boolean(b.url) - Boolean(a.url));
+  const storeButtons = stores.map((st) => {
+    const tx = H.stores[st.platform];
+    const logo = h('span', { class: `store__logo store__logo--${st.platform}`, 'aria-hidden': 'true' });
+    return st.url
+      ? h('a', { class: 'btn btn--success btn--lg', href: st.url, target: '_blank', rel: 'noopener noreferrer' }, logo, tx.available, h('span', { class: 'sr-only' }, ` ${t.ui.external}`))
+      : h('a', { class: 'btn btn--outline btn--lg', href: hrefFor('home', 'capot') }, logo, tx.soon);
+  });
+  const upcoming = stores.find((st) => !st.url && st.releaseDate);
+  const countdown = upcoming && keep(createCountdown(upcoming.releaseDate, H.countdown));
   const suitsLine = ['spade', 'heart', 'diamond'];
   const handCards = S.chapters.map((c, i) => h('li', { style: { '--i': i, '--n': S.chapters.length } },
     h('a', { class: 'hand__card', href: hrefFor('home', c.id), 'aria-label': `${t.ui.trick} ${i + 1} : ${t.nav[c.id]}` },
@@ -186,7 +198,8 @@ function hero(t, S) {
         h('p', { class: 'hero__lead' }, H.lead),
         h('div', { class: 'hero__ctas' },
           h('a', { class: 'btn btn--primary btn--lg', href: hrefFor('home', 'annonces') }, H.ctaPrimary, icon('arrowD')),
-          h('a', { class: 'btn btn--outline btn--lg', href: hrefFor('home', 'capot') }, H.ctaSecondary)),
+          storeButtons),
+        countdown,
         h('ul', { class: 'hero__chips' }, H.chips.map((c) => h('li', null, h('b', null, c.value), h('span', null, c.label))))
       ),
       h('div', { class: 'hero__visual' },
