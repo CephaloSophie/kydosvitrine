@@ -448,6 +448,28 @@ html.has-consent .croupier * { pointer-events: none; }
 .hero__tagline .suit { font-style: normal; font-size: .8em; width: 1.1em; text-align: center; text-shadow: 0 0 12px currentColor; }
 .hero__lead { max-width: 52ch; color: var(--soft); font-size: clamp(15px, 1.25vw, 17px); }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.hero__ctas .store__logo { width: 20px; height: 20px; }
+.hero__ctas .btn--success .store__logo { background: currentColor; }
+/* Compte à rebours Android : chaque chiffre bascule comme une carte */
+.countdown { display: inline-block; max-width: 100%; margin-top: 26px; }
+.countdown__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 600 12px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.countdown__date { color: var(--coin); }
+.countdown__clock { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; }
+.countdown__unit { display: grid; justify-items: center; gap: 8px; }
+.countdown__unit small { font: 600 13px/1 var(--f-mono); color: var(--mute); }
+.countdown__digits { display: flex; gap: 4px; }
+.countdown__digit { position: relative; width: 38px; height: 54px; overflow: hidden; perspective: 220px; border: 1px solid rgba(34, 225, 255, .4); border-radius: 7px; background: linear-gradient(180deg, var(--surface-2) 50%, var(--surface-3) 50%); box-shadow: 0 0 16px rgba(34, 225, 255, .16); }
+.countdown__digit::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(7, 8, 26, .75); }
+.countdown__digit b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 32px/1 var(--f-mono); color: #F4F8FF; text-shadow: 0 0 14px rgba(34, 225, 255, .75); backface-visibility: hidden; }
+.countdown__digit .is-out { animation: digit-out .45s var(--e-inout) forwards; }
+.countdown__digit .is-in { animation: digit-in .55s var(--e-back) backwards; }
+.countdown__unit--seconds .countdown__digit { border-color: rgba(255, 62, 165, .55); box-shadow: 0 0 16px rgba(255, 62, 165, .22); }
+.countdown__unit--seconds b { text-shadow: 0 0 14px rgba(255, 62, 165, .9); }
+.countdown__sep { font: 700 26px/54px var(--f-mono); color: var(--cyan); animation: digit-sep 1s ease-in-out infinite; }
+.countdown.is-done .countdown__sep { animation: none; }
+@keyframes digit-out { to { transform: translateY(70%) rotateX(-85deg); opacity: 0; } }
+@keyframes digit-in { from { transform: translateY(-70%) rotateX(85deg); opacity: 0; } }
+@keyframes digit-sep { 50% { opacity: .25; } }
 .hero__chips { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 28px; }
 .hero__chips li { display: flex; align-items: baseline; gap: 8px; font: 500 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
 .hero__chips b { font: 700 22px/1 var(--f-mono); color: var(--coin); text-shadow: 0 0 10px rgba(255, 210, 63, .45); letter-spacing: 0; }
@@ -503,6 +525,7 @@ html.is-ready .hero__copy > :nth-child(3) { animation-delay: .16s; }
 html.is-ready .hero__copy > :nth-child(4) { animation-delay: .24s; }
 html.is-ready .hero__copy > :nth-child(5) { animation-delay: .32s; }
 html.is-ready .hero__copy > :nth-child(6) { animation-delay: .4s; }
+html.is-ready .hero__copy > :nth-child(7) { animation-delay: .48s; }
 html.is-ready .ring { animation: ring-in 1.3s var(--e-out) backwards .1s; }
 @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
 @keyframes ring-in { from { opacity: 0; transform: scale(.7) rotate(-30deg); filter: blur(10px); } }
@@ -1023,6 +1046,12 @@ a.store:hover { border-color: var(--cyan); color: #fff; }
   .hero__word::before { transform: translate(4px, 4px); }
   .hero__tagline { margin-top: 22px; }
   .hero__ctas .btn { width: 100%; }
+  .countdown { display: block; }
+  .countdown__clock { justify-content: space-between; gap: 2px; max-width: 380px; }
+  .countdown__digits { gap: 3px; }
+  .countdown__digit { width: clamp(24px, 8.4vw, 34px); height: 48px; }
+  .countdown__digit b { font-size: clamp(22px, 7vw, 28px); }
+  .countdown__sep { font-size: 20px; line-height: 48px; }
   .hand__fan { height: 104px; }
   .hand__fan li { width: 52px; margin-left: -26px; transform: rotate(calc(var(--off) * 7deg)) translateX(calc(var(--off) * 3px)); }
   .hand__card .pcard { --w: 52px; }

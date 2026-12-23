@@ -16,8 +16,8 @@
       "kantoaplo": "https://kantoaplo.com"
     },
     "stores": [
-      { "id": "google-play", "platform": "android", "url": "" },
-      { "id": "app-store", "platform": "ios", "url": "" }
+      { "id": "google-play", "platform": "android", "url": "", "releaseDate": "2027-01-01T00:00:00+01:00" },
+      { "id": "app-store", "platform": "ios", "url": "https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877" }
     ],
     "company": {
       "name": "Cephalo Sophie",
@@ -119,7 +119,7 @@
     "fr": {
       "meta": {
         "ogLocale": "fr_FR",
-        "home":            { "title": "Kýdos Belote — La belote contrée où vos robots jouent aussi", "description": "Kýdos Belote : belote contrée en temps réel, écurie de robots à entraîner, cartes à collectionner et tournois jusqu’à 128 joueurs. Bientôt sur Android et iOS." },
+        "home":            { "title": "Kýdos Belote — La belote contrée où vos robots jouent aussi", "description": "Kýdos Belote : belote contrée en temps réel, écurie de robots à entraîner, cartes à collectionner et tournois jusqu’à 128 joueurs. Disponible sur iOS, bientôt sur Android." },
         "cgu":             { "title": "Conditions générales d’utilisation — Kýdos Belote", "description": "Conditions générales d’utilisation de Kýdos Belote : compte, âge minimum de 18 ans, fair-play, robots, jetons sans valeur monétaire, cartes, achats et messagerie." },
         "confidentialite": { "title": "Politique de confidentialité — Kýdos Belote", "description": "Comment Kýdos Belote collecte, utilise et protège vos données personnelles, et comment exercer vos droits (RGPD)." },
         "notfound":        { "title": "Page introuvable — Kýdos Belote", "description": "Cette page n’existe pas. Retournez à la table de Kýdos Belote." }
@@ -210,7 +210,16 @@
         "tagline": ["Entraîne des robots.", "Règle leur stratégie.", "Conquiers la gloire."],
         "lead": "La belote contrée, en temps réel, avec une idée en plus : tu ne fais pas que jouer. Tu élèves, tu règles et tu fais jouer ta propre écurie de robots.",
         "ctaPrimary": "Couper le paquet",
-        "ctaSecondary": "Bientôt sur Android & iOS",
+        "stores": {
+          "ios": { "available": "Disponible sur iOS", "soon": "Bientôt sur iOS" },
+          "android": { "available": "Disponible sur Android", "soon": "Bientôt sur Android" }
+        },
+        "countdown": {
+          "title": "Sortie Android prévue",
+          "date": "1er janvier 2027",
+          "done": "Android arrive d’un instant à l’autre",
+          "units": { "days": "j", "hours": "h", "minutes": "m", "seconds": "s" }
+        },
         "tickerLabel": "À découvrir",
         "handLabel": "Ta main : 8 plis à ramasser",
         "chips": [
@@ -454,7 +463,7 @@
           "availability": "Jeu réservé aux 18 ans et plus",
           "stores": {
             "google-play": { "top": "Bientôt sur", "name": "Google Play" },
-            "app-store": { "top": "Bientôt sur l’", "name": "App Store" }
+            "app-store": { "top": "Disponible sur l’", "name": "App Store" }
           },
           "contactTitle": "Une question, un partenariat, un tournoi ?",
           "contactCta": "Écrire à l’équipe",
@@ -960,7 +969,7 @@
     "en": {
       "meta": {
         "ogLocale": "en_US",
-        "home":            { "title": "Kýdos Belote — The belote contrée game where your robots play too", "description": "Kýdos Belote: real-time belote contrée, a stable of robots to train, cards to collect and tournaments of up to 128 players. Coming soon to Android and iOS." },
+        "home":            { "title": "Kýdos Belote — The belote contrée game where your robots play too", "description": "Kýdos Belote: real-time belote contrée, a stable of robots to train, cards to collect and tournaments of up to 128 players. Available on iOS, coming soon to Android." },
         "cgu":             { "title": "Terms of Use — Kýdos Belote", "description": "Kýdos Belote terms of use: account, minimum age of 18, fair play, robots, tokens with no monetary value, cards, purchases and messages." },
         "confidentialite": { "title": "Privacy Policy — Kýdos Belote", "description": "How Kýdos Belote collects, uses and protects your personal data, and how to exercise your rights (GDPR)." },
         "notfound":        { "title": "Page not found — Kýdos Belote", "description": "This page doesn’t exist. Head back to the Kýdos Belote table." }
@@ -1051,7 +1060,16 @@
         "tagline": ["Train robots.", "Tune their strategy.", "Claim glory."],
         "lead": "Belote contrée in real time, with one more idea: you don’t just play. You raise, tune and field your own stable of robots.",
         "ctaPrimary": "Cut the deck",
-        "ctaSecondary": "Coming soon to Android & iOS",
+        "stores": {
+          "ios": { "available": "Available on iOS", "soon": "Coming soon to iOS" },
+          "android": { "available": "Available on Android", "soon": "Coming soon to Android" }
+        },
+        "countdown": {
+          "title": "Android release planned",
+          "date": "January 1, 2027",
+          "done": "Android is arriving any moment now",
+          "units": { "days": "d", "hours": "h", "minutes": "m", "seconds": "s" }
+        },
         "tickerLabel": "What’s inside",
         "handLabel": "Your hand: 8 tricks to take",
         "chips": [
@@ -1295,7 +1313,7 @@
           "availability": "For players aged 18 and over",
           "stores": {
             "google-play": { "top": "Coming soon on", "name": "Google Play" },
-            "app-store": { "top": "Coming soon on the", "name": "App Store" }
+            "app-store": { "top": "Available on the", "name": "App Store" }
           },
           "contactTitle": "A question, a partnership, a tournament?",
           "contactCta": "Write to the team",
