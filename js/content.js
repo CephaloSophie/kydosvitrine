@@ -130,7 +130,7 @@ export function validate(d) {
     for (const l of d.locales) {
       const t = d.i18n[l];
       if (!t) { errs.push(`« i18n.${l} » manquant`); continue; }
-      for (const k of ['meta', 'ui', 'loader', 'nav', 'croupier', 'hero', 'chapters', 'footer', 'notfound', 'legal']) {
+      for (const k of ['meta', 'ui', 'loader', 'nav', 'croupier', 'launch', 'hero', 'chapters', 'footer', 'notfound', 'legal']) {
         if (!t[k]) errs.push(`« i18n.${l}.${k} » manquant`);
       }
     }

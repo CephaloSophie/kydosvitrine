@@ -20,6 +20,7 @@ Organisation principale :
 
 - `site` : marque, société, stores, chapitres, formats, écrans et médias ;
   pour un store, `url` vide = « Bientôt », et `releaseDate` (ISO 8601) affiche le compte à rebours ;
+- `i18n.<langue>.launch` : textes du panneau de lancement (accueil et chapitre Capot) ;
 - `i18n.fr` : contenu français ;
 - `i18n.en` : contenu anglais.
 
@@ -56,10 +57,24 @@ Ne jamais placer de clé secrète dans cette configuration : tout JavaScript cô
 
 ## Pages et déploiement
 
-- `/` : site principal ;
+- `/` : site principal en français, `/en/` : en anglais (même application, adresse par langue) ;
+- `/belote-contree/`, `/en/belote-coinche/`, `/ar/` : règles du jeu en français, anglais et arabe.
+  Pages HTML statiques, lisibles sans JavaScript, reliées entre elles par `hreflang` ;
 - `/cgu/` : conditions générales d’utilisation ;
 - `/confidentialite/` : politique de confidentialité ;
 - `404.html` : page introuvable GitHub Pages.
+
+### Référencement
+
+- Titres et descriptions : `i18n.<langue>.meta` dans `data/content.json`, **et** les mêmes textes dans `index.html` et `en/index.html` (lus avant le JavaScript).
+- Les robots d'indexation voient la langue de l'adresse, jamais celle du navigateur (`js/i18n.js`).
+- Une page ajoutée doit aussi l'être dans `sitemap.xml`.
+
+### Le jour de la sortie Android
+
+1. `data/content.json` : mettre le lien Google Play dans `url` du store `google-play`. L'accueil et le Capot passent seuls en « Disponible maintenant ».
+2. Pages de règles : remplacer la carte `launch__card--soon`, et la réponse « Sur quels appareils » (dans la page et dans son bloc `FAQPage`).
+3. Retirer « bientôt sur Android » des descriptions (`grep -rn -i "bientôt sur Android\|coming soon"`), et ajouter Android au bloc `ld+json`.
 
 Le dépôt contient `.nojekyll` et le domaine personnalisé `kydosbelote.com` dans `CNAME`. Pour utiliser un autre domaine, modifier `CNAME`, les URL de `data/content.json`, `robots.txt`, `sitemap.xml` et les balises canoniques des pages HTML.
 

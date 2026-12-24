@@ -4,9 +4,14 @@
   <meta charset="utf-8">
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Kýdos Belote — La belote contrée où vos robots jouent aussi</title>
-  <meta name="description" content="Kýdos Belote : belote contrée en temps réel, écurie de robots à entraîner, cartes à collectionner et tournois jusqu’à 128 joueurs. Disponible sur iOS, bientôt sur Android.">
+  <title>Kýdos Belote : belote contrée et coinchée en ligne avec IA</title>
+  <meta name="description" content="Belote contrée (coinchée) gratuite : en ligne, entre amis ou en solo contre des robots IA. Tournois et cartes à collectionner. Sur iPhone, bientôt sur Android.">
   <link rel="canonical" href="https://kydosbelote.com/">
+  <link rel="alternate" hreflang="fr" href="https://kydosbelote.com/">
+  <link rel="alternate" hreflang="en" href="https://kydosbelote.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://kydosbelote.com/">
+  <meta name="keywords" content="belote, belote contrée, belote coinchée, coinche, contrée, contre, surcontre, belote en ligne, belote en solo, belote contre l&#x27;ordinateur, belote IA, jeu de cartes, jeu de cartes en ligne, kydos, kydos belote">
+  <meta name="apple-itunes-app" content="app-id=6835453877">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#07081A">
   <meta name="color-scheme" content="dark">
@@ -14,8 +19,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kýdos Belote">
-  <meta property="og:title" content="Kýdos Belote — La belote contrée où vos robots jouent aussi">
-  <meta property="og:description" content="Belote contrée en temps réel, écurie de robots à entraîner, cartes à collectionner et tournois jusqu’à 128 joueurs.">
+  <meta property="og:title" content="Kýdos Belote : belote contrée et coinchée en ligne avec IA">
+  <meta property="og:description" content="Belote contrée (coinchée) gratuite : en ligne, entre amis ou en solo contre des robots IA. Tournois et cartes à collectionner. Sur iPhone, bientôt sur Android.">
   <meta property="og:url" content="https://kydosbelote.com/">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_US">
@@ -25,8 +30,8 @@
   <meta property="og:image:alt" content="Kýdos Belote">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://kydosbelote.com/assets/brand/partage.jpg">
-  <meta name="twitter:title" content="Kýdos Belote — La belote contrée où vos robots jouent aussi">
-  <meta name="twitter:description" content="Belote contrée en temps réel, écurie de robots à entraîner, cartes à collectionner et tournois jusqu’à 128 joueurs.">
+  <meta name="twitter:title" content="Kýdos Belote : belote contrée et coinchée en ligne avec IA">
+  <meta name="twitter:description" content="Belote contrée (coinchée) gratuite : en ligne, entre amis ou en solo contre des robots IA. Tournois et cartes à collectionner. Sur iPhone, bientôt sur Android.">
 
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
@@ -38,25 +43,95 @@
   <link rel="stylesheet" href="css/site.css">
 
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "Kýdos Belote",
-    "alternateName": "Kydos Belote",
-    "url": "https://kydosbelote.com/",
-    "description": "Jeu de belote contrée multijoueur en temps réel où chaque joueur entraîne et règle sa propre écurie de robots joueurs.",
-    "genre": ["Jeu de cartes", "Belote contrée", "Stratégie"],
-    "gamePlatform": ["Android", "iOS"],
-    "applicationCategory": "GameApplication",
-    "playMode": ["MultiPlayer", "SinglePlayer"],
-    "inLanguage": ["fr", "en"],
-    "publisher": {
-      "@type": "Organization",
-      "name": "Cephalo Sophie",
-      "url": "https://cephalosophie.com",
-      "email": "contact@cephalosophie.com"
-    }
+   "@type": "Organization",
+   "@id": "https://kydosbelote.com/#org",
+   "name": "Cephalo Sophie",
+   "url": "https://cephalosophie.com",
+   "logo": "https://kydosbelote.com/assets/brand/icon-512.png",
+   "email": "contact@cephalosophie.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://kydosbelote.com/#site",
+   "name": "Kýdos Belote",
+   "alternateName": [
+    "Kydos Belote",
+    "Kydos"
+   ],
+   "url": "https://kydosbelote.com/",
+   "inLanguage": [
+    "fr",
+    "en",
+    "ar"
+   ],
+   "publisher": {
+    "@id": "https://kydosbelote.com/#org"
+   }
+  },
+  {
+   "@type": [
+    "VideoGame",
+    "MobileApplication"
+   ],
+   "@id": "https://kydosbelote.com/#app",
+   "name": "Kýdos Belote",
+   "alternateName": [
+    "Kydos Belote",
+    "Kýdos",
+    "Kydos",
+    "كيدوس بيلوت"
+   ],
+   "url": "https://kydosbelote.com/",
+   "description": "Belote contrée (coinchée) gratuite : en ligne, entre amis ou en solo contre des robots IA. Tournois et cartes à collectionner. Sur iPhone, bientôt sur Android.",
+   "image": "https://kydosbelote.com/assets/brand/icon-512.png",
+   "screenshot": [
+    "https://kydosbelote.com/assets/screens/table-pixi.webp",
+    "https://kydosbelote.com/assets/screens/accueil.webp",
+    "https://kydosbelote.com/assets/screens/ecurie.webp",
+    "https://kydosbelote.com/assets/screens/tournois.webp"
+   ],
+   "genre": [
+    "Card game",
+    "Belote contrée",
+    "Coinche"
+   ],
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "iOS 15.0",
+   "gamePlatform": [
+    "iPhone",
+    "iPad"
+   ],
+   "playMode": [
+    "MultiPlayer",
+    "SinglePlayer"
+   ],
+   "inLanguage": [
+    "fr",
+    "en",
+    "ar"
+   ],
+   "datePublished": "2026-12-23",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR",
+    "url": "https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877"
+   },
+   "installUrl": "https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877",
+   "sameAs": [
+    "https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877"
+   ],
+   "publisher": {
+    "@id": "https://kydosbelote.com/#org"
+   }
   }
+ ]
+}
   </script>
   <script src="js/config.js" defer></script>
   <script type="module" src="js/main.js"></script>
@@ -95,10 +170,11 @@
 
   <noscript>
     <div class="noscript">
-      <h1>Kýdos Belote</h1>
-      <p>La belote contrée multijoueur en temps réel où tu entraînes et règles ta propre écurie de robots joueurs. Trois formats de match, cartes à collectionner, tournois jusqu’à 128 joueurs. Jeu réservé aux 18 ans et plus. Disponible sur iOS, bientôt sur Android.</p>
-      <p>Belote contrée in real time, where you train and tune your own stable of robot players. For players aged 18 and over. Available on iOS, coming soon to Android.</p>
-      <p>Ce site a besoin de JavaScript pour afficher son contenu. · This site needs JavaScript to display its content.</p>
+      <h1>Kýdos Belote : belote contrée et coinchée en ligne avec IA</h1>
+      <p>Kýdos (ou Kydos) est un jeu de cartes gratuit : la belote contrée, aussi appelée coinche ou belote coinchée, à jouer en ligne, entre amis ou en solo contre des robots. Tu entraînes et règles ta propre écurie de robots joueurs. Annonces, contre, surcontre, belote et capot, trois formats de match, cartes à collectionner et tournois jusqu’à 128 joueurs. Jeu réservé aux 18 ans et plus.</p>
+      <p><a href="https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877">Télécharger Kýdos Belote dans l’App Store (iPhone et iPad)</a>. Bientôt sur Android.</p>
+      <p><a href="/belote-contree/">Règles de la belote contrée</a> · <a href="/en/" hreflang="en" lang="en">English</a> · <a href="/ar/" hreflang="ar" lang="ar">العربية</a></p>
+      <p>Ce site a besoin de JavaScript pour afficher son contenu.</p>
       <p><a href="/cgu/">Conditions générales d’utilisation</a> · <a href="/confidentialite/">Politique de confidentialité</a> · <a href="mailto:contact@cephalosophie.com">contact@cephalosophie.com</a></p>
     </div>
   </noscript>

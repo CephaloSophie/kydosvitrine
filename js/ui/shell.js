@@ -133,6 +133,10 @@ function buildFooter() {
         h('p', { class: 'footer__title' }, t.footer.exploreTitle),
         h('ul', { class: 'footer__explore' }, steps.map((st) => h('li', null, h('a', { href: hrefFor('home', st.id) }, t.nav[st.id]))))
       ),
+      h('nav', { class: 'footer__col', 'aria-label': t.footer.learnTitle },
+        h('p', { class: 'footer__title' }, t.footer.learnTitle),
+        h('ul', null, t.footer.learn.map((p) => h('li', null, h('a', { href: p.href, hreflang: p.lang, lang: p.lang }, p.label))))
+      ),
       h('nav', { class: 'footer__col', 'aria-label': t.footer.legalTitle },
         h('p', { class: 'footer__title' }, t.footer.legalTitle),
         h('ul', null,

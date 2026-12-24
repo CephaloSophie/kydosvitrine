@@ -10,22 +10,23 @@ function split(ms) {
     .map((n) => String(n).padStart(2, '0'));
 }
 
-/** `texts` : { title, done, date, units: { days, hours, minutes, seconds } }.
+/** `units` : { days, hours, minutes, seconds }. `onDone` est appelé à l'échéance.
  *  Renvoie null si la date est absente ou illisible. */
-export function createCountdown(releaseDate, texts) {
+export function createCountdown(releaseDate, units, onDone = () => {}) {
   const target = Date.parse(releaseDate || '');
-  if (!texts || Number.isNaN(target)) return null;
+  if (!units || Number.isNaN(target)) return null;
 
-  const title = h('span', { class: 'countdown__title' }, texts.title);
   const groups = split(target - Date.now()).map((value, i) => {
     const digits = Array.from(value, (d) => h('span', { class: 'countdown__digit' }, h('b', null, d)));
-    const box = h('span', { class: 'countdown__digits' }, digits);
-    return { value, digits, box, el: h('span', { class: `countdown__unit countdown__unit--${UNITS[i]}` }, box, h('small', null, texts.units[UNITS[i]])) };
+    return {
+      value, digits,
+      el: h('span', { class: `countdown__unit countdown__unit--${UNITS[i]}` },
+        h('span', { class: 'countdown__digits' }, digits), h('small', null, units[UNITS[i]]))
+    };
   });
-  const root = h('div', { class: 'countdown' },
-    h('p', { class: 'countdown__head' }, h('i', { class: 'pulse-dot' }), title, h('span', { class: 'countdown__date' }, texts.date)),
-    h('div', { class: 'countdown__clock', 'aria-hidden': 'true' },
-      groups.map((g, i) => [i > 0 && h('i', { class: 'countdown__sep' }, ':'), g.el])));
+  // La date est écrite à côté : inutile de faire lire chaque seconde.
+  const root = h('div', { class: 'countdown', 'aria-hidden': 'true' },
+    groups.map((g, i) => [i > 0 && h('i', { class: 'countdown__sep' }, ':'), g.el]));
 
   function flip(cell, digit) {
     cell.querySelectorAll('.is-out').forEach((n) => n.remove());
@@ -47,11 +48,7 @@ export function createCountdown(releaseDate, texts) {
       Array.from(value).forEach((d, k) => { if (d !== g.value[k]) flip(g.digits[k], d); });
       g.value = value;
     });
-    if (left <= 0) {
-      title.textContent = texts.done;
-      root.classList.add('is-done');
-      return;
-    }
+    if (left <= 0) { root.classList.add('is-done'); onDone(); return; }
     // Recalé sur l'horloge : aucune dérive, même après une mise en veille.
     timer = setTimeout(tick, (left % 1000) + 5);
   }

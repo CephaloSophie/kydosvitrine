@@ -1,4 +1,5 @@
-/* Langue courante : ?lang= > choix mémorisé > langue du navigateur > défaut. */
+/* Langue courante : ?lang= > langue de la page (/en/) > choix mémorisé >
+ * langue du navigateur > défaut. */
 import { store } from './dom.js';
 
 const KEY = 'kydos.lang';
@@ -14,10 +15,16 @@ function pick(candidates, available) {
   return null;
 }
 
+/* Les robots d'indexation se disent anglophones : sans ce test, Google
+ * lirait la page d'accueil française en anglais. L'anglais a sa page, /en/. */
+const isCrawler = /bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent);
+
 function candidates() {
   const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  const page = document.documentElement.dataset.lang; // posé par en/index.html
+  if (isCrawler) return { fromUrl, page, stored: null, nav: [] };
   const nav = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-  return { fromUrl, stored: store.get(KEY), nav };
+  return { fromUrl, page, stored: store.get(KEY), nav };
 }
 
 /** Langue à utiliser avant que le contenu soit chargé (écran de chargement). */
@@ -25,14 +32,14 @@ export function detectBootLang() {
   const cfg = window.KYDOS_CONFIG || {};
   const available = Object.keys(cfg.bootTexts || { fr: 1, en: 1 });
   const c = candidates();
-  return pick([c.fromUrl, c.stored, ...c.nav, cfg.defaultLang], available) || available[0] || 'fr';
+  return pick([c.fromUrl, c.page, c.stored, ...c.nav, cfg.defaultLang], available) || available[0] || 'fr';
 }
 
 export function initI18n(content) {
   data = content;
   const cfg = window.KYDOS_CONFIG || {};
   const c = candidates();
-  lang = pick([c.fromUrl, c.stored, ...c.nav, cfg.defaultLang, data.defaultLocale], data.locales) || data.locales[0];
+  lang = pick([c.fromUrl, c.page, c.stored, ...c.nav, cfg.defaultLang, data.defaultLocale], data.locales) || data.locales[0];
   if (c.fromUrl && lang === c.fromUrl.slice(0, 2)) store.set(KEY, lang);
   document.documentElement.lang = lang;
   return lang;

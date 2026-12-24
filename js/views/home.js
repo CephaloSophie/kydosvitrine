@@ -11,7 +11,7 @@ import { createBrain } from '../ui/brain.js';
 import { createConsole } from '../ui/console.js';
 import { createBracket } from '../ui/bracket.js';
 import { createGallery } from '../ui/gallery.js';
-import { createCountdown } from '../ui/countdown.js';
+import { createLaunch } from '../ui/launch.js';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -34,7 +34,7 @@ export function renderHome(main) {
     cagnotte(t, S, num('cagnotte'), total),
     vitrine(t, S, num('vitrine'), total, keep),
     maison(t),
-    capot(t, S)
+    capot(t, S, keep)
   ];
   main.replaceChildren(...sections);
   observeReveals(main);
@@ -162,17 +162,6 @@ function device(media, alt, cls) {
  * ==================================================================== */
 function hero(t, S, keep) {
   const H = t.hero;
-  // Store publié (url renseignée) d'abord, puis ceux à venir.
-  const stores = [...S.stores].sort((a, b) => Boolean(b.url) - Boolean(a.url));
-  const storeButtons = stores.map((st) => {
-    const tx = H.stores[st.platform];
-    const logo = h('span', { class: `store__logo store__logo--${st.platform}`, 'aria-hidden': 'true' });
-    return st.url
-      ? h('a', { class: 'btn btn--success btn--lg', href: st.url, target: '_blank', rel: 'noopener noreferrer' }, logo, tx.available, h('span', { class: 'sr-only' }, ` ${t.ui.external}`))
-      : h('a', { class: 'btn btn--outline btn--lg', href: hrefFor('home', 'capot') }, logo, tx.soon);
-  });
-  const upcoming = stores.find((st) => !st.url && st.releaseDate);
-  const countdown = upcoming && keep(createCountdown(upcoming.releaseDate, H.countdown));
   const suitsLine = ['spade', 'heart', 'diamond'];
   const handCards = S.chapters.map((c, i) => h('li', { style: { '--i': i, '--n': S.chapters.length } },
     h('a', { class: 'hand__card', href: hrefFor('home', c.id), 'aria-label': `${t.ui.trick} ${i + 1} : ${t.nav[c.id]}` },
@@ -195,13 +184,8 @@ function hero(t, S, keep) {
           h('span', { class: 'hero__sub' }, H.subtitle)),
         h('ul', { class: 'hero__tagline' }, H.tagline.map((line, i) => h('li', { style: { '--i': i } },
           h('i', { class: ['suit', isRed(suitsLine[i % 3]) ? 'suit--red' : 'suit--cold'] }, SUITS[suitsLine[i % 3]]), line))),
-        h('p', { class: 'hero__lead' }, H.lead),
-        h('div', { class: 'hero__ctas' },
-          h('a', { class: 'btn btn--primary btn--lg', href: hrefFor('home', 'annonces') }, H.ctaPrimary, icon('arrowD')),
-          storeButtons),
-        countdown,
-        h('ul', { class: 'hero__chips' }, H.chips.map((c) => h('li', null, h('b', null, c.value), h('span', null, c.label))))
       ),
+      h('div', { class: 'hero__launch' }, keep(createLaunch())),
       h('div', { class: 'hero__visual' },
         h('div', { class: 'ring' },
           h('div', { class: 'ring__glow', 'aria-hidden': 'true' }),
@@ -209,7 +193,12 @@ function hero(t, S, keep) {
           h('div', { class: 'ring__orbit', 'aria-hidden': 'true' }, ['heart', 'diamond', 'club', 'spade'].map((s, i) => h('span', { class: `ring__suit ring__suit--${s}`, style: { '--k': i } }, SUITS[s]))),
           h('img', { class: 'ring__logo', src: S.brand.logo, srcset: `${S.brand.logo} 512w, ${S.brand.logoLarge} 1024w`, sizes: '(max-width: 720px) 78vw, 520px', alt: S.name, width: S.brand.logoSize, height: S.brand.logoSize, fetchpriority: 'high', decoding: 'async' })
         )
-      )
+      ),
+      h('div', { class: 'hero__more' },
+        h('p', { class: 'hero__lead' }, H.lead),
+        h('div', { class: 'hero__ctas' },
+          h('a', { class: 'btn btn--outline btn--lg', href: hrefFor('home', 'annonces') }, H.ctaPrimary, icon('arrowD'))),
+        h('ul', { class: 'hero__chips' }, H.chips.map((c) => h('li', null, h('b', null, c.value), h('span', null, c.label)))))
     ),
     h('nav', { class: 'hand', 'aria-label': H.handLabel },
       h('p', { class: 'hand__title' }, H.handLabel),
@@ -242,11 +231,12 @@ function annonces(t, n, total) {
   const stamps = h('div', { class: 'stamps' },
     h('div', { class: 'stamp stamp--contre', 'data-reveal': '' }, h('b', null, c.contre.label), h('p', null, c.contre.text)),
     h('div', { class: 'stamp stamp--surcontre', 'data-reveal': '' }, h('b', null, c.surcontre.label), h('p', null, c.surcontre.text)));
+  const rules = h('a', { class: 'bids__rules', href: c.rules.href }, icon('info'), c.rules.label, icon('arrowR'));
 
   const sec = chapter('annonces', null,
     h('div', { class: 'wrap' },
       head(t, 'annonces', n, total),
-      h('div', { class: 'bids' }, h('div', { class: 'bids__aside' }, board), h('div', { class: 'bids__list' }, cards, stamps))));
+      h('div', { class: 'bids' }, h('div', { class: 'bids__aside' }, board), h('div', { class: 'bids__list' }, cards, stamps, rules))));
 
   // L'enchère affichée suit la carte au centre de l'écran.
   if ('IntersectionObserver' in window) {
@@ -472,21 +462,11 @@ function maison(t) {
 /* ======================================================================
  * Capot !
  * ==================================================================== */
-function capot(t, S) {
+function capot(t, S, keep) {
   const c = t.chapters.capot;
   const fan = h('div', { class: 'capot__fan', 'aria-hidden': 'true' },
     S.chapters.map((ch, i) => h('span', { class: 'capot__card', style: { '--i': i, '--n': S.chapters.length } },
       playingCard({ rank: t.ui.ranks[ch.card.rank] || ch.card.rank, suit: ch.card.suit, size: 'md' }))));
-  const stores = h('ul', { class: 'stores' }, S.stores.map((st) => {
-    const tx = c.stores[st.id] || { top: '', name: st.id };
-    const inner = [
-      h('span', { class: `store__logo store__logo--${st.platform}`, 'aria-hidden': 'true' }),
-      h('span', { class: 'store__txt' }, h('small', null, tx.top), h('b', null, tx.name))
-    ];
-    return h('li', null, st.url
-      ? h('a', { class: 'store', href: st.url, target: '_blank', rel: 'noopener noreferrer' }, inner)
-      : h('span', { class: 'store store--soon' }, inner));
-  }));
   return h('section', { class: 'chapter chapter--capot capot', id: 'capot', 'data-chapter': 'capot', 'aria-labelledby': 'capot-title' },
     h('div', { class: 'capot__rays', 'aria-hidden': 'true' }),
     h('div', { class: 'wrap capot__inner' },
@@ -494,8 +474,8 @@ function capot(t, S) {
       fan,
       h('h2', { class: 'capot__title', id: 'capot-title', 'data-text': c.title, 'data-reveal': '' }, c.title),
       h('p', { class: 'capot__lead', 'data-reveal': '' }, c.lead),
+      h('div', { class: 'capot__launch' }, keep(createLaunch({ wide: true }))),
       h('p', { class: 'capot__avail', 'data-reveal': '' }, h('i', { class: 'pulse-dot' }), c.availability),
-      h('div', { 'data-reveal': '' }, stores),
       h('div', { class: 'capot__contact', 'data-reveal': '' },
         h('p', null, c.contactTitle),
         h('div', { class: 'capot__actions' },
