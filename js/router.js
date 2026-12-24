@@ -1,8 +1,10 @@
-/* Routeur History API : /, /cgu/, /confidentialite/ et page introuvable.
+/* Routeur History API : / (et /en/), /cgu/, /confidentialite/ et page introuvable.
  * Aucune route ne recharge le contenu : tout est déjà en mémoire. */
 import { h, wait, reducedMotion } from './dom.js';
+import { getLang } from './i18n.js';
 
-const ROUTES = { '': 'home', cgu: 'cgu', confidentialite: 'confidentialite' };
+const ROUTES = { '': 'home', en: 'home', cgu: 'cgu', confidentialite: 'confidentialite' };
+const HOME_SLUG = { fr: '', en: 'en' }; // une adresse d'accueil par langue
 let renderFn = null;
 let busy = false;
 let veil = null;
@@ -21,8 +23,15 @@ export function routeFromPath(pathname = window.location.pathname) {
 }
 
 export function hrefFor(route, hash) {
-  const slug = Object.keys(ROUTES).find((k) => ROUTES[k] === route) ?? '';
+  const slug = route === 'home' ? HOME_SLUG[getLang()] || '' : Object.keys(ROUTES).find((k) => ROUTES[k] === route) ?? '';
   return basePath() + (slug ? `${slug}/` : '') + (hash ? `#${hash}` : '');
+}
+
+/** L'adresse de l'accueil suit la langue affichée : / en français, /en/ en anglais. */
+export function syncHomeUrl() {
+  const { pathname, search, hash } = window.location;
+  const want = hrefFor('home');
+  if (pathname !== want) history.replaceState(history.state, '', want + search + hash);
 }
 
 export function initRouter(render) {
@@ -54,7 +63,7 @@ export function initRouter(render) {
   });
 
   window.addEventListener('popstate', () => {
-    transition(() => renderFn(currentRoute(), window.location.hash.slice(1)));
+    transition(() => renderFn(routeFromPath(), window.location.hash.slice(1)));
   });
 }
 

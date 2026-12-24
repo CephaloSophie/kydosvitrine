@@ -4,7 +4,7 @@ import { fmt, reducedMotion } from './dom.js';
 import { createBoot } from './boot.js';
 import { loadContent } from './content.js';
 import { initI18n, detectBootLang, T, site } from './i18n.js';
-import { initRouter, routeFromPath, setCurrent, scrollToId, currentRoute } from './router.js';
+import { initRouter, routeFromPath, setCurrent, scrollToId, currentRoute, syncHomeUrl } from './router.js';
 import { applyMeta } from './meta.js';
 import { buildShell, updateShell } from './ui/shell.js';
 import { say } from './ui/croupier.js';
@@ -57,6 +57,7 @@ async function render(route, hash, { initial = false } = {}) {
   if (destroyView) { destroyView(); destroyView = null; }
   setCurrent(route);
   updateShell(route);
+  if (route === 'home') syncHomeUrl();
   const main = document.getElementById('main');
   if (route === 'home') destroyView = renderHome(main);
   else if (route === 'cgu' || route === 'confidentialite') destroyView = renderLegal(main, route);

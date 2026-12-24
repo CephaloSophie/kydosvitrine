@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-24",
   "defaultLocale": "fr",
   "locales": ["fr", "en"],
 
@@ -17,7 +17,7 @@
     },
     "stores": [
       { "id": "google-play", "platform": "android", "url": "", "releaseDate": "2027-01-01T00:00:00+01:00" },
-      { "id": "app-store", "platform": "ios", "url": "https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877" }
+      { "id": "app-store", "platform": "ios", "url": "https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877", "qr": "assets/brand/qr-app-store.svg" }
     ],
     "company": {
       "name": "Cephalo Sophie",
@@ -119,7 +119,7 @@
     "fr": {
       "meta": {
         "ogLocale": "fr_FR",
-        "home":            { "title": "Kýdos Belote — La belote contrée où vos robots jouent aussi", "description": "Kýdos Belote : belote contrée en temps réel, écurie de robots à entraîner, cartes à collectionner et tournois jusqu’à 128 joueurs. Disponible sur iOS, bientôt sur Android." },
+        "home":            { "title": "Kýdos Belote : belote contrée et coinchée en ligne avec IA", "description": "Belote contrée (coinchée) gratuite : en ligne, entre amis ou en solo contre des robots IA. Tournois et cartes à collectionner. Sur iPhone, bientôt sur Android." },
         "cgu":             { "title": "Conditions générales d’utilisation — Kýdos Belote", "description": "Conditions générales d’utilisation de Kýdos Belote : compte, âge minimum de 18 ans, fair-play, robots, jetons sans valeur monétaire, cartes, achats et messagerie." },
         "confidentialite": { "title": "Politique de confidentialité — Kýdos Belote", "description": "Comment Kýdos Belote collecte, utilise et protège vos données personnelles, et comment exercer vos droits (RGPD)." },
         "notfound":        { "title": "Page introuvable — Kýdos Belote", "description": "Cette page n’existe pas. Retournez à la table de Kýdos Belote." }
@@ -203,23 +203,34 @@
         "notfound": "Cette carte n’est pas dans le paquet…"
       },
 
+      "launch": {
+        "now": "Disponible maintenant",
+        "soon": "Bientôt",
+        "scan": "Scanne avec ton iPhone",
+        "units": { "days": "j", "hours": "h", "minutes": "m", "seconds": "s" },
+        "ios": {
+          "title": "Joue sur iPhone et iPad",
+          "note": "Gratuit · iOS 15 ou plus",
+          "cta": "Télécharger dans l’App Store",
+          "soonTitle": "Sur iPhone et iPad",
+          "done": "L’App Store ouvre d’un instant à l’autre"
+        },
+        "android": {
+          "title": "Joue sur Android",
+          "note": "Gratuit",
+          "cta": "Télécharger sur Google Play",
+          "soonTitle": "Sur Android le 1er janvier 2027",
+          "done": "Android arrive d’un instant à l’autre"
+        }
+      },
+
       "hero": {
         "kicker": "Belote contrée × IA",
         "title": "KÝDOS",
         "subtitle": "BELOTE",
         "tagline": ["Entraîne des robots.", "Règle leur stratégie.", "Conquiers la gloire."],
-        "lead": "La belote contrée, en temps réel, avec une idée en plus : tu ne fais pas que jouer. Tu élèves, tu règles et tu fais jouer ta propre écurie de robots.",
+        "lead": "La belote contrée (ou coinchée), en temps réel, avec une idée en plus : tu ne fais pas que jouer. Tu élèves, tu règles et tu fais jouer ta propre écurie de robots.",
         "ctaPrimary": "Couper le paquet",
-        "stores": {
-          "ios": { "available": "Disponible sur iOS", "soon": "Bientôt sur iOS" },
-          "android": { "available": "Disponible sur Android", "soon": "Bientôt sur Android" }
-        },
-        "countdown": {
-          "title": "Sortie Android prévue",
-          "date": "1er janvier 2027",
-          "done": "Android arrive d’un instant à l’autre",
-          "units": { "days": "j", "hours": "h", "minutes": "m", "seconds": "s" }
-        },
         "tickerLabel": "À découvrir",
         "handLabel": "Ta main : 8 plis à ramasser",
         "chips": [
@@ -248,10 +259,11 @@
             { "value": "120", "suit": "diamond", "title": "Un cerveau que tu choisis", "text": "Règle leur personnalité et choisis leur cerveau. Sans écrire une ligne de code." },
             { "value": "130", "suit": "club", "title": "Des cartes à collectionner", "text": "Gagne des cartes numérotées, offre ou échange tes doubles. Elles n’ont aucune valeur en argent." },
             { "value": "140", "suit": "spade", "title": "Une arène pour te mesurer", "text": "Matchs rapides, défis, tournois à élimination directe jusqu’à 128 joueurs, spectateurs et classements." },
-            { "value": "160", "suit": "heart", "title": "Tout ça, dans ta poche", "text": "Une application pour Android et iOS, pensée en paysage, jouable hors ligne pour s’entraîner." }
+            { "value": "160", "suit": "heart", "title": "Tout ça, dans ta poche", "text": "Déjà sur iPhone et iPad, bientôt sur Android. Pensée en paysage, avec un entraînement en solo jouable hors ligne." }
           ],
           "contre": { "label": "CONTRÉE !", "text": "Tu doutes ? Nous aussi, on aime qu’on nous contre." },
-          "surcontre": { "label": "SURCONTRÉE !", "text": "…alors on surcontre : la suite se prouve écran par écran." }
+          "surcontre": { "label": "SURCONTRÉE !", "text": "…alors on surcontre : la suite se prouve écran par écran." },
+          "rules": { "label": "Revoir les règles de la belote contrée", "href": "/belote-contree/" }
         },
 
         "jeu": {
@@ -461,10 +473,6 @@
           "title": "CAPOT !",
           "lead": "Tu as ramassé les huit plis. Il ne manque plus que toi à la table.",
           "availability": "Jeu réservé aux 18 ans et plus",
-          "stores": {
-            "google-play": { "top": "Bientôt sur", "name": "Google Play" },
-            "app-store": { "top": "Disponible sur l’", "name": "App Store" }
-          },
           "contactTitle": "Une question, un partenariat, un tournoi ?",
           "contactCta": "Écrire à l’équipe",
           "replay": "Rejouer la donne"
@@ -478,6 +486,12 @@
         "contact": "Contact",
         "legalTitle": "Légal",
         "exploreTitle": "Explorer",
+        "learnTitle": "Apprendre",
+        "learn": [
+          { "label": "Règles de la belote contrée", "href": "/belote-contree/", "lang": "fr" },
+          { "label": "Belote rules in English", "href": "/en/belote-coinche/", "lang": "en" },
+          { "label": "قواعد البيلوت بالعربية", "href": "/ar/", "lang": "ar" }
+        ],
         "note": "Jeu réservé aux 18 ans et plus. Les jetons ◆ sont virtuels et sans valeur monétaire."
       },
 
@@ -969,7 +983,7 @@
     "en": {
       "meta": {
         "ogLocale": "en_US",
-        "home":            { "title": "Kýdos Belote — The belote contrée game where your robots play too", "description": "Kýdos Belote: real-time belote contrée, a stable of robots to train, cards to collect and tournaments of up to 128 players. Available on iOS, coming soon to Android." },
+        "home":            { "title": "Kýdos Belote: Online Belote Contrée & Coinche with AI Robots", "description": "Free belote contrée (coinche) card game: play online, with friends or solo against AI robots. Tournaments and collectible cards. On iPhone, Android coming soon." },
         "cgu":             { "title": "Terms of Use — Kýdos Belote", "description": "Kýdos Belote terms of use: account, minimum age of 18, fair play, robots, tokens with no monetary value, cards, purchases and messages." },
         "confidentialite": { "title": "Privacy Policy — Kýdos Belote", "description": "How Kýdos Belote collects, uses and protects your personal data, and how to exercise your rights (GDPR)." },
         "notfound":        { "title": "Page not found — Kýdos Belote", "description": "This page doesn’t exist. Head back to the Kýdos Belote table." }
@@ -1053,23 +1067,34 @@
         "notfound": "That card isn’t in the deck…"
       },
 
+      "launch": {
+        "now": "Available now",
+        "soon": "Coming soon",
+        "scan": "Scan with your iPhone",
+        "units": { "days": "d", "hours": "h", "minutes": "m", "seconds": "s" },
+        "ios": {
+          "title": "Play on iPhone and iPad",
+          "note": "Free · iOS 15 or later",
+          "cta": "Download on the App Store",
+          "soonTitle": "On iPhone and iPad",
+          "done": "The App Store opens any moment now"
+        },
+        "android": {
+          "title": "Play on Android",
+          "note": "Free",
+          "cta": "Get it on Google Play",
+          "soonTitle": "On Android January 1, 2027",
+          "done": "Android is arriving any moment now"
+        }
+      },
+
       "hero": {
         "kicker": "Belote contrée × AI",
         "title": "KÝDOS",
         "subtitle": "BELOTE",
         "tagline": ["Train robots.", "Tune their strategy.", "Claim glory."],
-        "lead": "Belote contrée in real time, with one more idea: you don’t just play. You raise, tune and field your own stable of robots.",
+        "lead": "Belote contrée (also called coinche) in real time, with one more idea: you don’t just play. You raise, tune and field your own stable of robots.",
         "ctaPrimary": "Cut the deck",
-        "stores": {
-          "ios": { "available": "Available on iOS", "soon": "Coming soon to iOS" },
-          "android": { "available": "Available on Android", "soon": "Coming soon to Android" }
-        },
-        "countdown": {
-          "title": "Android release planned",
-          "date": "January 1, 2027",
-          "done": "Android is arriving any moment now",
-          "units": { "days": "d", "hours": "h", "minutes": "m", "seconds": "s" }
-        },
         "tickerLabel": "What’s inside",
         "handLabel": "Your hand: 8 tricks to take",
         "chips": [
@@ -1098,10 +1123,11 @@
             { "value": "120", "suit": "diamond", "title": "A brain you choose", "text": "Tune their personality and pick their brain. Without writing a single line of code." },
             { "value": "130", "suit": "club", "title": "Cards to collect", "text": "Win numbered cards, give or swap your duplicates. They have no monetary value." },
             { "value": "140", "suit": "spade", "title": "An arena to prove yourself", "text": "Quick matches, challenges, knockout tournaments of up to 128 players, spectators and leaderboards." },
-            { "value": "160", "suit": "heart", "title": "All of it, in your pocket", "text": "An app for Android and iOS, built for landscape, playable offline for practice." }
+            { "value": "160", "suit": "heart", "title": "All of it, in your pocket", "text": "Already on iPhone and iPad, Android coming soon. Built for landscape, with solo practice you can play offline." }
           ],
           "contre": { "label": "CONTRÉE!", "text": "Doubting us? Good. We love being countered." },
-          "surcontre": { "label": "SURCONTRÉE!", "text": "…so we redouble: the rest is proven screen by screen." }
+          "surcontre": { "label": "SURCONTRÉE!", "text": "…so we redouble: the rest is proven screen by screen." },
+          "rules": { "label": "Read the rules of belote contrée", "href": "/en/belote-coinche/" }
         },
 
         "jeu": {
@@ -1311,10 +1337,6 @@
           "title": "CAPOT!",
           "lead": "You took all eight tricks. The only thing missing at the table is you.",
           "availability": "For players aged 18 and over",
-          "stores": {
-            "google-play": { "top": "Coming soon on", "name": "Google Play" },
-            "app-store": { "top": "Available on the", "name": "App Store" }
-          },
           "contactTitle": "A question, a partnership, a tournament?",
           "contactCta": "Write to the team",
           "replay": "Deal again"
@@ -1328,6 +1350,12 @@
         "contact": "Contact",
         "legalTitle": "Legal",
         "exploreTitle": "Explore",
+        "learnTitle": "Learn",
+        "learn": [
+          { "label": "Belote and coinche rules", "href": "/en/belote-coinche/", "lang": "en" },
+          { "label": "Règles en français", "href": "/belote-contree/", "lang": "fr" },
+          { "label": "قواعد البيلوت بالعربية", "href": "/ar/", "lang": "ar" }
+        ],
         "note": "For players aged 18 and over. ◆ tokens are virtual and have no monetary value."
       },
 
