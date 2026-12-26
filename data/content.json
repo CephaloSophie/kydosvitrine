@@ -16,7 +16,7 @@
       "kantoaplo": "https://kantoaplo.com"
     },
     "stores": [
-      { "id": "google-play", "platform": "android", "url": "", "releaseDate": "2027-01-01T00:00:00+01:00" },
+      { "id": "google-play", "platform": "android", "url": "", "releaseDate": "2027-01-08T00:00:00+01:00" },
       { "id": "app-store", "platform": "ios", "url": "https://apps.apple.com/us/app/k%C3%BDdos-belote/id6835453877", "qr": "assets/brand/qr-app-store.svg" }
     ],
     "company": {
@@ -219,7 +219,7 @@
           "title": "Joue sur Android",
           "note": "Gratuit",
           "cta": "Télécharger sur Google Play",
-          "soonTitle": "Sur Android le 1er janvier 2027",
+          "soonTitle": "Sur Android le 8 janvier 2027",
           "done": "Android arrive d’un instant à l’autre"
         }
       },
@@ -1083,7 +1083,7 @@
           "title": "Play on Android",
           "note": "Free",
           "cta": "Get it on Google Play",
-          "soonTitle": "On Android January 1, 2027",
+          "soonTitle": "On Android January 8, 2027",
           "done": "Android is arriving any moment now"
         }
       },

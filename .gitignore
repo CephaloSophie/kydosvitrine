@@ -1,0 +1,4 @@
+# App builds are published on the stores, never on the site
+apk/
+*.apk
+*.aab
